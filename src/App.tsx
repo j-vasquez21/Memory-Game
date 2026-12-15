@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 
 import GameHeader from './components/GameHeader';
 import Card from './components/Card';
+import WinMessage from './components/WinMessage';
 
 import { shuffleItems } from './util/shuffleItems';
 
@@ -93,9 +94,12 @@ export default function App() {
     }
   };
 
+  const isGameWon = matchCards.length === cards.length && cards.length > 0;
+
   return (
     <div className="flex flex-col items-center justify-center p-8 md:min-h-screen">
       <GameHeader score={score} moves={moves} onNewGame={initializeGame} />
+      {isGameWon && <WinMessage moves={moves} />}
       <div id="game-board" className="grid grid-cols-4 gap-4 mt-8">
         {cards.map((card) => (
           <Card card={card} onClick={handleCardClick} />
